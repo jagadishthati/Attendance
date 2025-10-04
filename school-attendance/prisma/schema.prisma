@@ -1,0 +1,157 @@
+// Prisma Schema optimized for Neon PostgreSQL
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ==========================================
+// MODELS
+// ==========================================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String   // Hashed password
+  role      Role     @default(TEACHER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  attendanceMarked Attendance[]
+
+  @@index([email])
+  @@index([role])
+  @@map("users")
+}
+
+model Class {
+  id        String   @id @default(cuid())
+  name      String   // e.g., "Class 10-A"
+  grade     String   // e.g., "10"
+  section   String   // e.g., "A"
+  teacher   String   // Teacher name
+  subject   String   // Subject name
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  students   Student[]
+  attendance Attendance[]
+
+  @@unique([grade, section])
+  @@index([name])
+  @@map("classes")
+}
+
+model Student {
+  id             String   @id @default(cuid())
+  name           String
+  rollNumber     String   @unique
+  classId        String
+  email          String?
+  parentName     String
+  parentPhone    String   // International format: +919876543210
+  parentWhatsApp String   // International format: +919876543210
+  profileImage   String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  class            Class             @relation(fields: [classId], references: [id], onDelete: Cascade)
+  attendance       Attendance[]
+  notificationLogs NotificationLog[]
+
+  @@index([classId])
+  @@index([rollNumber])
+  @@index([name])
+  @@index([isActive])
+  @@map("students")
+}
+
+model Attendance {
+  id                 String    @id @default(cuid())
+  studentId          String
+  classId            String
+  date               DateTime  @db.Date // Stores only date without time
+  status             Status
+  markedBy           String    // User ID who marked attendance
+  markedAt           DateTime  @default(now())
+  notificationSent   Boolean   @default(false)
+  notificationSentAt DateTime?
+
+  // Relations
+  student          Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class            Class             @relation(fields: [classId], references: [id], onDelete: Cascade)
+  markedByUser     User              @relation(fields: [markedBy], references: [id])
+  notificationLogs NotificationLog[]
+
+  @@unique([studentId, date]) // One attendance record per student per day
+  @@index([classId, date])
+  @@index([studentId])
+  @@index([date])
+  @@index([status])
+  @@map("attendance")
+}
+
+model NotificationLog {
+  id           String              @id @default(cuid())
+  studentId    String
+  attendanceId String?
+  phoneNumber  String
+  message      String              @db.Text
+  status       NotificationStatus
+  provider     NotificationProvider
+  sentAt       DateTime?
+  error        String?             @db.Text
+  retryCount   Int                 @default(0)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  // Relations
+  student    Student     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  attendance Attendance? @relation(fields: [attendanceId], references: [id], onDelete: SetNull)
+
+  @@index([studentId])
+  @@index([attendanceId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("notification_logs")
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum Role {
+  ADMIN
+  TEACHER
+}
+
+enum Status {
+  PRESENT
+  ABSENT
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  DELIVERED
+  READ
+}
+
+enum NotificationProvider {
+  TWILIO
+  META_WHATSAPP
+  CONSOLE
+  MOCK
+}

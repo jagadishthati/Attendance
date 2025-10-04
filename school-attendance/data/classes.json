@@ -1,0 +1,26 @@
+[
+  {
+    "id": "class-1",
+    "name": "Class 10 A",
+    "grade": "10",
+    "section": "A",
+    "studentCount": 30,
+    "createdAt": "2025-01-15T10:00:00Z"
+  },
+  {
+    "id": "class-2",
+    "name": "Class 9 B",
+    "grade": "9",
+    "section": "B",
+    "studentCount": 28,
+    "createdAt": "2025-01-15T10:00:00Z"
+  },
+  {
+    "id": "class-3",
+    "name": "Class 8 A",
+    "grade": "8",
+    "section": "A",
+    "studentCount": 32,
+    "createdAt": "2025-01-15T10:00:00Z"
+  }
+]

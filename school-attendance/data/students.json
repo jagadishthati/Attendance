@@ -1,0 +1,62 @@
+[
+  {
+    "id": "student-1",
+    "name": "Jagadish Kumar",
+    "rollNumber": "10A001",
+    "classId": "class-1",
+    "email": "jagadish@example.com",
+    "parentName": "Mr. Kumar",
+    "parentPhone": "+919876543210",
+    "parentWhatsApp": "+919876543210",
+    "profileImage": "/avatars/student-1.jpg",
+    "createdAt": "2025-01-15T10:00:00Z"
+  },
+  {
+    "id": "student-2",
+    "name": "Priya Sharma",
+    "rollNumber": "10A002",
+    "classId": "class-1",
+    "email": "priya@example.com",
+    "parentName": "Mr. Sharma",
+    "parentPhone": "+919876543211",
+    "parentWhatsApp": "+919876543211",
+    "profileImage": "/avatars/student-2.jpg",
+    "createdAt": "2025-01-15T10:00:00Z"
+  },
+  {
+    "id": "student-3",
+    "name": "Rahul Singh",
+    "rollNumber": "10A003",
+    "classId": "class-1",
+    "email": "rahul@example.com",
+    "parentName": "Mrs. Singh",
+    "parentPhone": "+919876543212",
+    "parentWhatsApp": "+919876543212",
+    "profileImage": "/avatars/student-3.jpg",
+    "createdAt": "2025-01-15T10:00:00Z"
+  },
+  {
+    "id": "student-4",
+    "name": "Anita Patel",
+    "rollNumber": "9B001",
+    "classId": "class-2",
+    "email": "anita@example.com",
+    "parentName": "Mr. Patel",
+    "parentPhone": "+919876543213",
+    "parentWhatsApp": "+919876543213",
+    "profileImage": "/avatars/student-4.jpg",
+    "createdAt": "2025-01-15T10:00:00Z"
+  },
+  {
+    "id": "student-5",
+    "name": "Kiran Reddy",
+    "rollNumber": "9B002",
+    "classId": "class-2",
+    "email": "kiran@example.com",
+    "parentName": "Mrs. Reddy",
+    "parentPhone": "+919876543214",
+    "parentWhatsApp": "+919876543214",
+    "profileImage": "/avatars/student-5.jpg",
+    "createdAt": "2025-01-15T10:00:00Z"
+  }
+]
